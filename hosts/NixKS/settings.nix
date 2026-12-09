@@ -6,7 +6,8 @@
 #   - backup, recyclarr : secrets/NixKS.yaml (sops) — DANS GIT avant le rebuild ;
 #   - seedbox.vpn : /var/lib/secrets/proton.conf — sur le serveur avant le rebuild ;
 #   - locanalyse : archive dans /var/lib/locanalyse-src/ (sinon l'évaluation échoue) ;
-#   - duckdns : duckdns_token dans secrets/NixKS.yaml.
+#   - duckdns : duckdns_token dans secrets/NixKS.yaml ;
+#   - flo : archive dans /var/lib/flo-src/ (nom avec le commit), flo_oauth_token et flo_login dans secrets/NixKS.yaml.
 let
   common = import ../../settings-common.nix;
 in
@@ -50,6 +51,16 @@ common // {
     publicHost = "locanalyse.duckdns.org";
     narHash = "sha256-fWFM9+1UBx7H1X601mv1efek2KjPva7R4qw4jPRDX78=";
     memoryMax = "3G";
+  };
+
+  # Flo, sur le tailnet seulement (tailscale serve, jamais Funnel). Le nom du tailnet est déjà public (journaux de
+  # transparence des certificats HTTPS) ; l'identité admise, elle, est dans sops (flo_login).
+  flo = common.flo // {
+    enable = true;
+    # Archive du commit 8ce59a0 de flo (branche claude/J2-L6-module-nixos) ; à refaire après fusion (`just archive`).
+    archive = "/var/lib/flo-src/flo-8ce59a0.tar.gz";
+    narHash = "sha256-iprJb5CzSt5woJRBZwZqXiKCEd/PxelVznYIdzix/NA=";
+    origin = "https://nixks.tail0d1af5.ts.net";
   };
 
   streaming = common.streaming // {

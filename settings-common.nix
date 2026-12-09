@@ -54,6 +54,16 @@
     memoryMax = "3G";     # plafond mémoire du conteneur entier
   };
 
+  # Flo, compagne et assistante personnelle, sur le tailnet seulement (modules/flo.nix).
+  flo = {
+    enable = false;
+    # Archive du dépôt flo (privé), sortie de `just archive`, déposée dans /var/lib/flo-src/ sous son nom
+    # (flo-<commit>.tar.gz) : Nix garde une archive en cache une heure par chemin, un nom fixe ferait échouer le rebuild.
+    archive = null;
+    narHash = null;       # « Empreinte Nix » affichée par `just archive` : fixe la version déployée
+    origin = null;        # https://<machine>.<tailnet>.ts.net (nom MagicDNS, certificats HTTPS activés)
+  };
+
   streaming = {
     jellyfin = false;
     seerr = false;
