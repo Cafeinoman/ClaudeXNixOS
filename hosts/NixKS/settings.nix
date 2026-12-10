@@ -57,9 +57,9 @@ common // {
   # transparence des certificats HTTPS) ; l'identité admise, elle, est dans sops (flo_login).
   flo = common.flo // {
     enable = true;
-    # Archive du commit 8ce59a0 de flo (branche claude/J2-L6-module-nixos) ; à refaire après fusion (`just archive`).
-    archive = "/var/lib/flo-src/flo-8ce59a0.tar.gz";
-    narHash = "sha256-iprJb5CzSt5woJRBZwZqXiKCEd/PxelVznYIdzix/NA=";
+    # Archive du commit e2877d2 de flo (branche claude/J2-L6-module-nixos) ; à refaire après fusion (`just archive`).
+    archive = "/var/lib/flo-src/flo-e2877d2.tar.gz";
+    narHash = "sha256-i/9L0MR4qIKnqtlKy4+VhPHTQQvXLlyU9F4nlenAXBk=";
     origin = "https://nixks.tail0d1af5.ts.net";
   };
 
