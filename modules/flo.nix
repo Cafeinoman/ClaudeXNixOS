@@ -49,6 +49,7 @@ in
         adapter = "claude-cli";
         credentialFile = "/run/secrets/flo_oauth_token";
         claudePackage = claudeCodePkg;
+        tokenIssuedOn = "2026-12-09"
       };
       ntfy.topicFile = "/run/secrets/flo_ntfy_topic";
     };
