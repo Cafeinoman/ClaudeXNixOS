@@ -49,7 +49,9 @@ in
         adapter = "claude-cli";
         credentialFile = "/run/secrets/flo_oauth_token";
         claudePackage = claudeCodePkg;
-        tokenIssuedOn = "2026-12-09"
+        # Date d'émission du jeton `claude setup-token` (un an de validité) : alerte ntfy à J-30. À changer à chaque
+        # renouvellement, avec le secret flo_oauth_token.
+        tokenIssuedOn = "2026-12-09";
       };
       ntfy.topicFile = "/run/secrets/flo_ntfy_topic";
     };
