@@ -23,6 +23,7 @@ let
     "sonarr" "radarr" "prowlarr" "qbittorrent" "bazarr" "lidarr"
     "jellyfin" "seerr" "navidrome" "audiobookshelf"
     "container@locanalyse" # le conteneur entier : base SQLite de Locanalyse et base d'utilisateurs de ntfy
+    "flo" # arrête aussi flo.socket (PartOf) : aucune connexion ne le relance pendant la copie
   ];
   appDirs = [
     "/var/lib/sonarr" "/var/lib/radarr" "/var/lib/private/prowlarr" "/var/lib/qBittorrent"
@@ -32,11 +33,15 @@ let
     # base, paquets du flux ; utilisateurs et jetons ntfy. Le cache des API est exclu par « **/cache ».
     "/var/lib/nixos-containers/locanalyse/var/lib/locanalyse"
     "/var/lib/nixos-containers/locanalyse/var/lib/private/ntfy-sh"
+    # Flo : base (rappels, notes, conversations, registre), clé VAPID. Rappels du créneau envoyés au redémarrage.
+    "/var/lib/flo"
   ];
   excludes = [
     # Caches et fichiers régénérables
     "**/MediaCover" "**/cache" "**/.cache" "**/logs" "**/Backups" "**/transcodes"
     "/var/lib/jellyfin/metadata"
+    # Sessions de Claude Code de Flo : texte des conversations, régénérable (DEPLOIEMENT §4 du dépôt flo).
+    "/var/lib/flo/claude-home"
     # Dossier personnel : dépendances et artefacts reconstruits par les projets
     "${home}/.local/share/docker" "${home}/.local/share/containers"
     "**/node_modules" "**/.direnv" "**/target" "**/result" "**/.venv" "**/__pycache__"
